@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulario de Matrícula - Universidad Científica del Sur</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script src="tema.js"></script>
+</head>
+<body>
+
+  <nav class="nav">
+    <a class="marca" href="index.html">
+      <img src="imagenes/logo.svg" alt="Logotipo de la Universidad Científica del Sur">
+      <span>Universidad Científica del Sur</span>
+    </a>
+    <a class="enlace" href="index.html">Inicio</a>
+    <a class="enlace activo" href="matricula.html">Matrícula</a>
+    <a class="enlace" href="login.html">Intranet</a>
+  </nav>
+
+  <header class="cabecera">
+    <img src="imagenes/logo.svg" alt="Logotipo de la Universidad Científica del Sur">
+    <h1>FORMULARIO DE MATRÍCULA</h1>
+    <h2>Universidad Científica del Sur</h2>
+    <p>Proceso de matrícula 2027-I · Clases de lunes a viernes, de 7:00 a.m. a 1:00 p.m.</p>
+  </header>
+
+  <main>
+    <form id="form" novalidate autocomplete="off">
+
+      <!-- A. DATOS PERSONALES -->
+      <fieldset id="fsPersonales">
+        <legend>A. DATOS PERSONALES</legend>
+        <div class="dos-col">
+          <div class="campo">
+            <label for="nombre"><b class="etq">Nombre</b></label>
+            <input type="text" id="nombre" placeholder="Ingrese su nombre" title="Nombres del alumno (obligatorio, solo letras)">
+          </div>
+          <div class="campo">
+            <label for="paterno"><b class="etq">Ape. Paterno</b></label>
+            <input type="text" id="paterno" placeholder="Ingrese Ape. Paterno" title="Apellido paterno (obligatorio, solo letras)">
+          </div>
+          <div class="campo">
+            <label for="materno"><b class="etq">Ape. Materno</b></label>
+            <input type="text" id="materno" placeholder="Ingrese Ape. Materno" title="Apellido materno (obligatorio, solo letras)">
+          </div>
+          <div class="campo">
+            <label for="edad"><b class="etq">Edad</b></label>
+            <input type="text" id="edad" inputmode="numeric" placeholder="Mínimo 16 años" title="Edad en años. El mínimo es 16">
+          </div>
+          <div class="campo">
+            <label for="celular"><b class="etq">Telf. Celular</b></label>
+            <input type="text" id="celular" inputmode="numeric" placeholder="9 dígitos, empieza con 9" title="Exactamente 9 dígitos y debe empezar con 9">
+          </div>
+          <div class="campo">
+            <label for="fijo"><b class="etq">Tel. fijo</b></label>
+            <input type="text" id="fijo" inputmode="numeric" placeholder="Exactamente 6 dígitos" title="Exactamente 6 dígitos numéricos">
+          </div>
+          <div class="campo">
+            <label for="dni"><b class="etq">DNI</b></label>
+            <input type="text" id="dni" inputmode="numeric" placeholder="Exactamente 8 dígitos" title="Exactamente 8 dígitos numéricos (puede empezar con 0)">
+          </div>
+          <div class="campo">
+            <label for="correo"><b class="etq">Correo</b></label>
+            <input type="text" id="correo" inputmode="email" placeholder="Ej: alumno@correo.com" title="Debe incluir el símbolo @">
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- B. CARRERA A MATRICULARSE -->
+      <fieldset id="fsCarrera">
+        <legend>B. CARRERA A MATRICULARSE (ELIGE UNA)</legend>
+        <div class="rejilla" id="listaCarreras"></div>
+        <div class="pie">
+          <button type="button" id="btnLimpiarCarrera" title="Desmarca la carrera y pone los cálculos en cero">Limpiar</button>
+        </div>
+      </fieldset>
+
+      <!-- C. CURSOS CICLO 1 -->
+      <fieldset id="fsCiclo1">
+        <legend>C. CURSOS 1 CICLO</legend>
+        <div class="costo-linea">
+          <b class="etq">Costo de cada crédito:</b>
+          <input type="text" id="costo1" value="S/ 0.00" readonly title="Costo del crédito según la carrera elegida">
+          <small>Costo = créditos x costo del crédito de la carrera</small>
+        </div>
+        <small class="aviso" id="aviso1"></small>
+        <div class="rejilla" id="cursos1"></div>
+        <div class="cajas">
+          <div class="campo"><label for="n1"><b class="etq">N.º de cursos:</b></label><input type="text" id="n1" value="0" readonly title="Cursos seleccionados en el ciclo 1"></div>
+          <div class="campo"><label for="cr1"><b class="etq">Total de créditos:</b></label><input type="text" id="cr1" value="0" readonly title="Créditos del ciclo 1"></div>
+          <div class="campo"><label for="tp1"><b class="etq">Total a pagar:</b></label><input type="text" id="tp1" value="S/ 0.00" readonly title="Monto a pagar del ciclo 1"></div>
+          <button type="button" id="btnLimpiarCiclo1" title="Desmarca los cursos del ciclo 1">Limpiar</button>
+        </div>
+      </fieldset>
+
+      <!-- C. CURSOS CICLO 2 -->
+      <fieldset id="fsCiclo2">
+        <legend>C. CURSOS 2 CICLO</legend>
+        <div class="costo-linea">
+          <b class="etq">Costo de cada crédito:</b>
+          <input type="text" id="costo2" value="S/ 0.00" readonly title="Costo del crédito según la carrera elegida">
+          <small>Costo = créditos x costo del crédito de la carrera</small>
+        </div>
+        <small class="aviso" id="aviso2"></small>
+        <div class="rejilla" id="cursos2"></div>
+        <div class="cajas">
+          <div class="campo"><label for="n2"><b class="etq">N.º de cursos:</b></label><input type="text" id="n2" value="0" readonly title="Cursos seleccionados en el ciclo 2"></div>
+          <div class="campo"><label for="cr2"><b class="etq">Total de créditos:</b></label><input type="text" id="cr2" value="0" readonly title="Créditos del ciclo 2"></div>
+          <div class="campo"><label for="tp2"><b class="etq">Total a pagar:</b></label><input type="text" id="tp2" value="S/ 0.00" readonly title="Monto a pagar del ciclo 2"></div>
+          <button type="button" id="btnLimpiarCiclo2" title="Desmarca los cursos del ciclo 2">Limpiar</button>
+        </div>
+      </fieldset>
+
+      <!-- TOTAL GENERAL (ciclo 1 + ciclo 2) -->
+      <div class="total-general">
+        <h3>TOTAL GENERAL (CICLO 1 + CICLO 2)</h3>
+        <div class="cajas">
+          <div class="campo"><label for="nT"><b class="etq">N.º de cursos:</b></label><input type="text" id="nT" value="0" readonly title="Cursos de ambos ciclos"></div>
+          <div class="campo"><label for="crT"><b class="etq">Total de créditos:</b></label><input type="text" id="crT" value="0" readonly title="Créditos de ambos ciclos"></div>
+          <div class="campo"><label for="tpT"><b class="etq">Total a pagar:</b></label><input type="text" id="tpT" value="S/ 0.00" readonly title="Monto total a pagar"></div>
+        </div>
+      </div>
+
+      <!-- D. BOTONES DE ACCIÓN -->
+      <div class="acciones">
+        <button type="button" id="btnMostrar" title="Muestra el resumen completo de la matrícula">Mostrar</button>
+        <button type="button" id="btnPdf" title="Abre la vista de impresión para guardar como PDF">PDF</button>
+        <button type="button" id="btnLimpiarTodo" title="Restablece las cuatro secciones del formulario">Limpiar todo</button>
+        <button type="button" id="btnHorario" class="btn-horario" title="Muestra la tabla semanal con los cursos seleccionados">Ver horario</button>
+        <button type="button" id="btnPago" class="btn-pago" title="Adjunta la imagen de tu comprobante de pago">Subir pago</button>
+        <input type="file" id="archivoPago" accept="image/*" hidden>
+      </div>
+      <p class="estado-pago" id="estadoPago">Pago pendiente: adjunta una imagen de tu comprobante (Yape, transferencia, etc.).
+        También puedes guardarla en
+        <a class="enlace-drive" id="enlaceDrive" href="#" target="_blank" rel="noopener">Google Drive</a>.</p>
+      <img class="vista-pago" id="vistaPago" alt="Vista previa del comprobante de pago">
+
+      <button type="submit" id="btnMatricularme" class="btn-matricularme" title="Verifica los datos y registra la matrícula">MATRICULARME</button>
+    </form>
+
+    <section id="resumen"></section>
+    <section id="horario"></section>
+  </main>
+
+  <!-- Imagen referencial al pasar el mouse sobre un curso -->
+  <div id="vista" aria-hidden="true">
+    <img id="vistaImg" alt="Imagen referencial del curso" width="320" height="200">
+    <p id="vistaNombre"></p>
+    <small id="vistaDetalle"></small>
+  </div>
+
+  <!-- Bienvenida con confeti -->
+  <div id="bienvenida" role="dialog" aria-modal="true" aria-labelledby="bienvenidaTitulo">
+    <canvas id="confeti"></canvas>
+    <div class="tarjeta-bienvenida">
+      <h2 id="bienvenidaTitulo"></h2>
+      <p id="bienvenidaTexto"></p>
+      <div class="credenciales">
+        <p><b>Tu usuario:</b> <span id="bienvenidaUsuario"></span></p>
+        <p><b>Tu contraseña:</b> tu número de DNI</p>
+      </div>
+      <p class="cuenta" id="bienvenidaCuenta"></p>
+      <button type="button" class="btn-primario" id="btnIrLogin">Ir al acceso de intranet</button>
+    </div>
+  </div>
+
+  <script src="datos.js"></script>
+  <script src="matricula.js"></script>
+</body>
+</html>

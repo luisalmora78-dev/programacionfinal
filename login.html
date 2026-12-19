@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicio de sesión - Universidad Científica del Sur</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="tema.js"></script>
+</head>
+<body>
+
+  <nav class="nav">
+    <a class="marca" href="index.html">
+      <img src="imagenes/logo.svg" alt="Logotipo de la Universidad Científica del Sur">
+      <span>Universidad Científica del Sur</span>
+    </a>
+    <a class="enlace" href="index.html">Inicio</a>
+    <a class="enlace" href="matricula.html">Matrícula</a>
+    <a class="enlace activo" href="login.html">Intranet</a>
+  </nav>
+
+  <main class="centro">
+    <section class="tarjeta-login">
+      <img class="logo" src="imagenes/logo.svg" alt="Logotipo de la Universidad Científica del Sur">
+      <h1>INICIO DE SESIÓN</h1>
+      <p class="ayuda">Ingresa con las credenciales generadas en tu matrícula.<br>
+        <b>Usuario:</b> Nombre + Apellido Paterno · <b>Contraseña:</b> tu DNI</p>
+
+      <form id="formLogin" novalidate autocomplete="off">
+        <div class="campo">
+          <label for="usuario"><b class="etq">Usuario</b></label>
+          <input type="text" id="usuario" placeholder="Ej: Luis Rioja" title="Tu nombre y tu apellido paterno (no distingue mayúsculas ni minúsculas)">
+        </div>
+        <div class="campo">
+          <label for="clave"><b class="etq">Contraseña</b></label>
+          <input type="password" id="clave" placeholder="Tu número de DNI" title="Tu número de DNI (8 dígitos)">
+        </div>
+        <button type="submit" class="btn-matricularme" id="btnIngresar" title="Ingresar a la intranet">INGRESAR</button>
+      </form>
+
+      <p class="pie-login">¿Aún no te matriculas? <a href="matricula.html">Ir al formulario de matrícula</a></p>
+    </section>
+  </main>
+
+  <script src="datos.js"></script>
+  <script src="login.js"></script>
+</body>
+</html>

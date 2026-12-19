@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Intranet del estudiante - Universidad Científica del Sur</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="tema.js"></script>
+</head>
+<body>
+
+  <nav class="nav">
+    <a class="marca" href="index.html">
+      <img src="imagenes/logo.svg" alt="Logotipo de la Universidad Científica del Sur">
+      <span>Universidad Científica del Sur</span>
+    </a>
+    <a class="enlace" href="index.html">Inicio</a>
+    <a class="enlace activo" href="intranet.html">Intranet</a>
+  </nav>
+
+  <main id="contenido" class="ancho" style="display:none">
+
+    <div class="barra-usuario">
+      <div>
+        <h1 id="saludo"></h1>
+        <p id="subsaludo"></p>
+      </div>
+      <button type="button" id="btnSalir" title="Cierra tu sesión en la intranet">Cerrar sesión</button>
+    </div>
+
+    <!-- Datos personales (menú desplegable) -->
+    <section class="panel">
+      <details class="desplegable" id="desplegableDatos">
+        <summary>Mis datos personales (clic para desplegar)</summary>
+        <div class="contenido">
+          <dl class="lista-datos" id="listaDatos"></dl>
+        </div>
+      </details>
+    </section>
+
+    <!-- Carrera y cursos matriculados -->
+    <section class="panel">
+      <h2>CARRERA Y CURSOS MATRICULADOS</h2>
+      <p id="textoCarrera"></p>
+      <div class="envoltura" id="tablaCursos"></div>
+    </section>
+
+    <!-- Horario semanal -->
+    <section class="panel">
+      <h2>MI HORARIO SEMANAL (LUNES A VIERNES, 7:00 A.M. A 1:00 P.M.)</h2>
+      <div id="tablaHorario"></div>
+      <div class="leyenda"><span><i class="l1"></i>Ciclo 1</span><span><i class="l2"></i>Ciclo 2</span></div>
+    </section>
+
+    <!-- Pago -->
+    <section class="panel">
+      <h2>ESTADO DE PAGO</h2>
+      <p id="textoPago"></p>
+    </section>
+  </main>
+
+  <script src="datos.js"></script>
+  <script src="intranet.js"></script>
+</body>
+</html>

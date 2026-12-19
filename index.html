@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Universidad Científica del Sur - Portal principal</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="tema.js"></script>
+</head>
+<body>
+
+  <nav class="nav">
+    <a class="marca" href="index.html">
+      <img src="imagenes/logo.svg" alt="Logotipo de la Universidad Científica del Sur">
+      <span>Universidad Científica del Sur</span>
+    </a>
+    <a class="enlace activo" href="index.html">Inicio</a>
+    <a class="enlace" href="#carreras">Carreras</a>
+    <a class="enlace" href="matricula.html">Matrícula</a>
+    <a class="enlace" href="login.html">Intranet</a>
+  </nav>
+
+  <section class="hero">
+    <img src="imagenes/logo.svg" alt="Logotipo de la Universidad Científica del Sur">
+    <h1>UNIVERSIDAD CIENTÍFICA DEL SUR</h1>
+    <p>Formamos profesionales con visión científica, ética y compromiso con el desarrollo del país.
+       Elige entre nuestras 9 carreras y matricúlate en línea en pocos minutos.</p>
+    <p><b>Proceso de matrícula 2027-I abierto</b></p>
+    <div class="botones-hero">
+      <button type="button" class="btn-primario" id="btnIrMatricula">Matricularme ahora</button>
+      <button type="button" id="btnIrCarreras">Ver carreras</button>
+      <button type="button" class="btn-horario" id="btnIrLogin">Ingresar a la intranet</button>
+    </div>
+  </section>
+
+  <main>
+    <div class="datos-institucion">
+      <div class="dato"><strong>9</strong><span>carreras profesionales</span></div>
+      <div class="dato"><strong>18</strong><span>cursos por carrera (2 ciclos)</span></div>
+      <div class="dato"><strong>L - V</strong><span>clases de 7:00 a.m. a 1:00 p.m.</span></div>
+      <div class="dato"><strong>100%</strong><span>matrícula en línea</span></div>
+    </div>
+
+    <h2 class="seccion-titulo" id="carreras">NUESTRAS CARRERAS</h2>
+    <p class="seccion-sub">Cada carrera tiene su costo por crédito, sus cursos y sus horarios. Elige la tuya y presiona "Matricularse".</p>
+    <div class="carreras" id="listaCarreras"></div>
+
+    <h2 class="seccion-titulo">¿CÓMO ME MATRICULO?</h2>
+    <p class="seccion-sub">Cuatro pasos sencillos</p>
+    <div class="pasos">
+      <div class="paso"><span class="num">1</span><p><b>Elige tu carrera</b> en este portal y presiona "Matricularse".</p></div>
+      <div class="paso"><span class="num">2</span><p><b>Completa el formulario</b> con tus datos y selecciona tus cursos sin cruces de horario.</p></div>
+      <div class="paso"><span class="num">3</span><p><b>Sube tu comprobante de pago</b> (Yape, transferencia, etc.) y presiona MATRICULARME.</p></div>
+      <div class="paso"><span class="num">4</span><p><b>Ingresa a la intranet</b> con tu usuario (nombre + apellido paterno) y tu DNI como contraseña.</p></div>
+    </div>
+  </main>
+
+  <p class="pie-pagina">Universidad Científica del Sur · Proceso de matrícula 2027-I · Atención de lunes a viernes de 7:00 a.m. a 1:00 p.m.</p>
+
+  <script src="datos.js"></script>
+  <script src="index.js"></script>
+</body>
+</html>
